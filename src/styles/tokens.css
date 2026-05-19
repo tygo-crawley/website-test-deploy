@@ -1,0 +1,361 @@
+/* ============================================================
+   Thames Valley Financial / Secured Retirement — Design Tokens
+   Source: Thames_Valley_Visual_Identity_2026.pdf (Colours p.13,
+   Typography p.15–17)
+   ============================================================ */
+
+/* ---------- Webfonts ---------- */
+@font-face {
+  font-family: "Recia";
+  src: url("/fonts/Recia-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Recia";
+  src: url("/fonts/Recia-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Recia";
+  src: url("/fonts/Recia-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Supreme";
+  src: url("/fonts/Supreme-Extrabold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ===========================================================
+     COLOR — Brand palette
+     Primary: Dark Blue, Mid Green
+     Secondary: Neutral Blue Green, Olive, Light Blue
+     Thames Valley leads with Mid Green; Secured Retirement leads
+     with Dark Blue.
+     =========================================================== */
+
+  --tv-dark-blue:          #002e55;  /* Pantone 540 C  — SR primary */
+  --tv-mid-green:          #316056;  /* Pantone 4167 C — TV primary */
+  --tv-neutral-blue-green: #26444a;  /* Pantone 4168 C */
+  --tv-olive:              #6e734d;  /* Pantone 452 C  */
+  --tv-light-blue:         #4b677f;  /* Pantone 2167 C */
+
+  /* Neutrals (derived — not in brand book, kept conservative) */
+  --tv-ink:      #0f1a24;
+  --tv-slate:    #3a4a58;
+  --tv-mute:     #6c7986;
+  --tv-rule:     #d9dde1;
+  --tv-surface:  #f5f3ee;   /* warm off-white, aligns with photography */
+  --tv-bg:       #ffffff;
+  --tv-cream:    #efe9de;   /* subtle warm tint for sections */
+
+  /* Status (derived, brand-adjacent) */
+  --tv-success:  #4c7a5f;
+  --tv-warning:  #a9772b;
+  --tv-danger:   #8c3a2f;
+
+  /* ===========================================================
+     COLOR — Semantic (light)
+     =========================================================== */
+  --bg:            var(--tv-bg);
+  --bg-subtle:     var(--tv-surface);
+  --bg-muted:      var(--tv-cream);
+  --bg-inverse:    var(--tv-dark-blue);
+
+  --fg:            var(--tv-ink);
+  --fg-1:          var(--tv-ink);
+  --fg-2:          var(--tv-slate);
+  --fg-3:          var(--tv-mute);
+  --fg-inverse:    #ffffff;
+
+  --accent-tv:     var(--tv-mid-green);
+  --accent-sr:     var(--tv-dark-blue);
+
+  --border:        var(--tv-rule);
+  --border-strong: #b7bfc7;
+
+  /* ===========================================================
+     TYPOGRAPHY — Primitives
+     Recia = serif, titles / editorial.
+     Supreme = sans-serif, body, UI, data.
+     =========================================================== */
+  --font-serif: "Recia", "Source Serif 4", "Source Serif Pro",
+                Georgia, "Times New Roman", serif;
+  --font-sans:  "Supreme", "Inter", "Helvetica Neue",
+                system-ui, -apple-system, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", "JetBrains Mono",
+                Menlo, monospace;
+
+  /* Type scale (rem, 16px base) */
+  --fs-display-xl: 4.5rem;   /* 72 */
+  --fs-display-l:  3.5rem;   /* 56 */
+  --fs-display-m:  2.75rem;  /* 44 */
+  --fs-h1:         2.25rem;  /* 36 */
+  --fs-h2:         1.75rem;  /* 28 */
+  --fs-h3:         1.375rem; /* 22 */
+  --fs-h4:         1.125rem; /* 18 */
+  --fs-body-lg:    1.125rem; /* 18 */
+  --fs-body:       1rem;     /* 16 */
+  --fs-body-sm:    0.9375rem;/* 15 */
+  --fs-caption:    0.8125rem;/* 13 */
+  --fs-micro:      0.6875rem;/* 11 */
+
+  /* Weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-bold:     700;
+  --fw-xbold:    800;
+
+  /* Line heights */
+  --lh-tight:    1.08;
+  --lh-title:    1.15;
+  --lh-snug:     1.25;
+  --lh-normal:   1.45;
+  --lh-relaxed:  1.6;
+
+  /* Letter spacing */
+  --ls-display:  -0.015em;
+  --ls-tight:    -0.01em;
+  --ls-normal:   0;
+  --ls-caps:     0.08em;
+
+  /* ===========================================================
+     SPACING — 4pt base, loose verticals (brand is airy)
+     =========================================================== */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* Layout grid — PDF specifies a 20×20 unit grid */
+  --grid-units: 20;
+  --page-gutter: clamp(24px, 4vw, 64px);
+
+  /* ===========================================================
+     RADII — restrained; brand reads refined, not playful
+     =========================================================== */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ===========================================================
+     BORDERS
+     =========================================================== */
+  --stroke-hair: 1px;
+  --stroke-thin: 1.5px;
+  --stroke:      2px;
+
+  /* ===========================================================
+     SHADOWS — low, soft, grounded. Never neon.
+     =========================================================== */
+  --shadow-xs: 0 1px 2px rgba(15, 26, 36, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 26, 36, 0.06),
+               0 2px 6px rgba(15, 26, 36, 0.04);
+  --shadow-md: 0 2px 6px rgba(15, 26, 36, 0.06),
+               0 8px 20px rgba(15, 26, 36, 0.06);
+  --shadow-lg: 0 6px 16px rgba(15, 26, 36, 0.08),
+               0 20px 48px rgba(15, 26, 36, 0.08);
+  --shadow-inset: inset 0 0 0 1px rgba(15, 26, 36, 0.06);
+
+  /* ===========================================================
+     MOTION
+     =========================================================== */
+  --ease-out:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft:   cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+  --dur-slow:    360ms;
+
+  /* ===========================================================
+     CONTENT WIDTHS
+     =========================================================== */
+  --measure-tight: 52ch;
+  --measure:       64ch;
+  --measure-wide:  72ch;
+}
+
+/* ================================================================
+   Semantic element defaults
+   Apply by importing this stylesheet; selectors are deliberately
+   scoped loosely so product surfaces can opt in.
+   ================================================================ */
+
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4,
+.display-xl, .display-l, .display-m {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-light);
+  color: var(--fg-1);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.display-xl { font-size: var(--fs-display-xl); line-height: var(--lh-tight); }
+.display-l  { font-size: var(--fs-display-l);  line-height: var(--lh-tight); }
+.display-m  { font-size: var(--fs-display-m);  line-height: var(--lh-title); }
+
+h1, .h1 { font-size: var(--fs-h1); line-height: var(--lh-title); font-weight: var(--fw-light); }
+h2, .h2 { font-size: var(--fs-h2); line-height: var(--lh-title); font-weight: var(--fw-medium); }
+h3, .h3 { font-size: var(--fs-h3); line-height: var(--lh-snug);  font-weight: var(--fw-medium); }
+h4, .h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  font-family: var(--font-sans);  /* H4 shifts to sans for UI */
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-normal);
+}
+
+p, .body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-2);
+  max-width: var(--measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-1);
+  font-weight: var(--fw-regular);
+  max-width: var(--measure);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+  color: var(--fg-3);
+}
+
+small, .micro {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.02em;
+  color: var(--fg-3);
+}
+
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+a {
+  color: var(--accent-sr);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--tv-neutral-blue-green); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-6) 0;
+}
+
+/* ------------------------------------------------------------------
+   Dark theme — html[data-theme="dark"]
+   Brand colour primitives (mid-green, dark-blue, etc.) are unchanged;
+   only surface, text, and border semantics flip.
+   ------------------------------------------------------------------ */
+[data-theme="dark"] {
+  --tv-ink:      #f0ede8;
+  --tv-slate:    #b8c5cc;
+  --tv-mute:     #8a9aa3;
+  --tv-rule:     #2a3438;
+  --tv-surface:  #161c1e;
+  --tv-bg:       #0e1416;
+  --tv-cream:    #1e2a2c;
+
+  --bg:          var(--tv-bg);
+  --bg-subtle:   var(--tv-surface);
+  --bg-muted:    var(--tv-cream);
+
+  --fg:          var(--tv-ink);
+  --fg-1:        var(--tv-ink);
+  --fg-2:        var(--tv-slate);
+  --fg-3:        var(--tv-mute);
+
+  --border:        var(--tv-rule);
+  --border-strong: #3a474d;
+}

@@ -1,0 +1,27 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: Our team — Thames Valley Financial
+description: The team behind Thames Valley Financial — actuaries, technologists, and retirement specialists building a better way to deliver retirement security to working Canadians.
+currentPage: team
+ogTitle: Our team — Thames Valley Financial
+ogDescription: The people building a better way to deliver retirement security to working Canadians.
+---
+
+import TeamGrid from '../components/TeamGrid.astro';
+
+<section class="hero-band hero-band--short" aria-labelledby="page-title">
+  <div class="hero-band__inner">
+    <span class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 16px; display: block;">About</span>
+    <h1 id="page-title" class="hero-band__tagline">Our team</h1>
+    <p class="hero-band__subline">Thames Valley was built by people who’d spent careers watching retirement security drift further out of reach for working Canadians, and decided to do something about it. The team that started the company is the team running it.</p>
+  </div>
+</section>
+
+<TeamGrid />
+
+<section class="closing-cta-band" aria-labelledby="cta-heading">
+  <div class="closing-cta-band__inner">
+    <p id="cta-heading" class="closing-cta-band__copy">We’ll have more to share soon. Tell us who you are and we’ll be in touch when we do.</p>
+    <a href="/contact" class="button button--primary">Stay in touch</a>
+  </div>
+</section>

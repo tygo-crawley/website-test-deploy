@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Careers — Thames Valley Financial"
+  description="We hire people with high integrity who want to do meaningful work in retirement security for working Canadians. Send your resume to apply@tvfi.ca."
+  currentPage="careers"
+  ogTitle="Careers — Thames Valley Financial"
+  ogDescription="Meaningful work in retirement security for working Canadians."
+>
+  <section class="hero-band hero-band--short" aria-labelledby="page-title">
+    <div class="hero-band__inner">
+      <span class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 16px; display: block;">About</span>
+      <h1 id="page-title" class="hero-band__tagline">Careers</h1>
+      <p class="hero-band__subline">Meaningful work in retirement security, alongside a team that&rsquo;s committed and forward-looking.</p>
+    </div>
+  </section>
+
+  <section class="mission-band" aria-labelledby="hire-heading">
+    <div class="mission-band__inner">
+      <span class="eyebrow mission-band__eyebrow">How we hire</span>
+      <h2 id="hire-heading" class="mission-band__lead">We hire people with high integrity and the judgment to work without much oversight.</h2>
+      <p>
+        We&rsquo;re building a simpler approach to retirement security in an environment that values careful thinking, clear writing, and steady, deliberate work. Whether you&rsquo;ve been in the industry for twenty years or graduated yesterday, if you&rsquo;d like to do meaningful work alongside a team that&rsquo;s committed and forward-looking, we&rsquo;d like to hear from you.
+      </p>
+
+      <h3 style="font-family: var(--font-serif); font-weight: 500; font-size: var(--fs-h2); color: var(--tv-dark-blue); margin: 48px 0 8px;">Where we&rsquo;re hiring</h3>
+      <p style="margin-bottom: 0;">Currently building out four role families. One paragraph per family below.</p>
+
+      <ul class="role-grid" role="list">
+        <li class="role-card">
+          <h4 class="role-card__heading">Actuaries</h4>
+          <p class="role-card__body"><span class="placeholder placeholder--block">[OPEN DECISION #8 &mdash; role-family blurb for actuaries: who we&rsquo;re looking for, what they&rsquo;ll work on, what kind of background fits.]</span></p>
+        </li>
+        <li class="role-card">
+          <h4 class="role-card__heading">Developers</h4>
+          <p class="role-card__body"><span class="placeholder placeholder--block">[OPEN DECISION #8 &mdash; role-family blurb for developers: stack, problem space, kind of engineer who thrives here.]</span></p>
+        </li>
+        <li class="role-card">
+          <h4 class="role-card__heading">Office administrators</h4>
+          <p class="role-card__body"><span class="placeholder placeholder--block">[OPEN DECISION #8 &mdash; role-family blurb for office administrators: scope, environment, what good looks like in this role.]</span></p>
+        </li>
+        <li class="role-card">
+          <h4 class="role-card__heading">Sales professionals</h4>
+          <p class="role-card__body"><span class="placeholder placeholder--block">[OPEN DECISION #8 &mdash; role-family blurb for sales professionals: market we&rsquo;re selling into, who we&rsquo;re calling on, what kind of seller fits.]</span></p>
+        </li>
+      </ul>
+
+      <p class="apply-callout">To apply, send your resume to <a href="mailto:apply@tvfi.ca">apply@tvfi.ca</a>.</p>
+    </div>
+  </section>
+
+  <section class="closing-cta-band" aria-labelledby="cta-heading">
+    <div class="closing-cta-band__inner">
+      <p id="cta-heading" class="closing-cta-band__copy">Not the right fit yet? Stay in touch and we&rsquo;ll let you know when new roles open.</p>
+      <a href="/contact" class="button button--primary">Stay in touch</a>
+    </div>
+  </section>
+</BaseLayout>

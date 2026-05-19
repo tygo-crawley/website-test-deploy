@@ -1,0 +1,159 @@
+---
+import "../styles/global.css";
+
+interface PageMeta {
+  title: string;
+  description?: string;
+  currentPage?: "home" | "team" | "careers" | "contact" | "legal";
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+type Props = PageMeta | { frontmatter: PageMeta };
+
+const raw = Astro.props as Props;
+const meta: PageMeta = "frontmatter" in raw ? raw.frontmatter : raw;
+
+const {
+  title,
+  description = "Retirement security for working Canadians. A new way to think about pensions, designed for the way Canadians work today. Coming soon from Thames Valley Financial.",
+  currentPage,
+  ogTitle = title,
+  ogDescription = description,
+} = meta;
+---
+
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      !(function () {
+        var t = localStorage.getItem("tvfi-theme"),
+          d = window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches;
+        (t === "dark" || (t === null && d)) && document.documentElement.setAttribute("data-theme", "dark");
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#316056" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Recia-Light.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Supreme-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top-nav">
+      <div class="container top-nav__inner">
+        <a href="/" class="top-nav__logo" aria-label="Thames Valley Financial — home">
+          <img src="/logos/TV_logo_hor_Wht.svg" alt="" width="180" height="28" />
+        </a>
+
+        <button
+          type="button"
+          class="top-nav__toggle"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+          aria-label="Open menu"
+        >
+          <span class="top-nav__toggle-bar" aria-hidden="true"></span>
+          <span class="top-nav__toggle-bar" aria-hidden="true"></span>
+          <span class="top-nav__toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <ul class="top-nav__menu" id="primary-menu">
+          <li>
+            <a href="/" class="top-nav__link" aria-current={currentPage === "home" ? "page" : undefined}>Home</a>
+          </li>
+          <li class="top-nav__dropdown">
+            <button type="button" class="top-nav__dropdown-trigger" aria-expanded="false" aria-controls="about-menu">
+              About
+              <span class="top-nav__caret" aria-hidden="true"></span>
+            </button>
+            <ul class="top-nav__dropdown-panel" id="about-menu">
+              <li>
+                <a href="/team" class="top-nav__dropdown-link" aria-current={currentPage === "team" ? "page" : undefined}>Our team</a>
+              </li>
+              <li>
+                <a href="/careers" class="top-nav__dropdown-link" aria-current={currentPage === "careers" ? "page" : undefined}>Careers</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a href="/contact" class="top-nav__link" aria-current={currentPage === "contact" ? "page" : undefined}>Stay in touch</a>
+          </li>
+        </ul>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode">
+          <svg
+            class="theme-toggle__moon"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+            width="16"
+            height="16"
+          >
+            <path d="M14.75 10.56A6.5 6.5 0 0 1 5.44 1.25a.5.5 0 0 0-.57-.6 7.5 7.5 0 1 0 10.48 10.48.5.5 0 0 0-.6-.57Z" />
+          </svg>
+          <svg
+            class="theme-toggle__sun"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+            width="16"
+            height="16"
+          >
+            <path
+              d="M8 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 8 1Zm4.24 1.76a.5.5 0 0 1 0 .71l-.71.71a.5.5 0 0 1-.71-.71l.71-.71a.5.5 0 0 1 .71 0ZM15 7.5a.5.5 0 0 1 0 1h-1a.5.5 0 0 1 0-1h1Zm-2.76 4.74a.5.5 0 0 1-.71 0l-.71-.71a.5.5 0 0 1 .71-.71l.71.71a.5.5 0 0 1 0 .71ZM8.5 13.5a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 1 0v1Zm-4.74-1.26a.5.5 0 0 1 0-.71l.71-.71a.5.5 0 0 1 .71.71l-.71.71a.5.5 0 0 1-.71 0ZM2.5 8a.5.5 0 0 1-.5.5H1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5Zm.76-4.74.71.71a.5.5 0 0 1-.71.71l-.71-.71a.5.5 0 0 1 .71-.71ZM8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <img src="/logos/TV_logo_hor_Wht.svg" alt="Thames Valley Financial" width="180" height="32" />
+          <div class="site-footer__contact">
+            <p>
+              495 Richmond Street <span class="placeholder">[OPEN DECISION #9 — full street, city, province, postal code]</span>
+            </p>
+            <p><a href="mailto:info@tvfi.ca">info@tvfi.ca</a></p>
+            <p class="placeholder">[OPEN DECISION #10 — public-facing phone, if any]</p>
+          </div>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/team">Our team</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/contact">Stay in touch</a></li>
+            <li><a href="/legal-privacy">Legal &amp; Privacy</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__legal">
+          <span>&copy; 2026 Thames Valley Financial Inc.</span>
+          <a href="/legal-privacy">Legal &amp; Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline src="/site.js" defer></script>
+  </body>
+</html>

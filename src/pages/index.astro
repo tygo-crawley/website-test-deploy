@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Thames Valley Financial" currentPage="home" ogTitle="Thames Valley Financial" ogDescription="Retirement security for working Canadians. Coming soon.">
+  <section class="hero-band hero-band--full" aria-labelledby="hero-tagline">
+    <div class="hero-band__inner">
+      <img
+        src="/logos/TV_logo_vert_Wht.svg"
+        alt="Thames Valley Financial"
+        class="hero-band__lockup"
+        width="240"
+        height="116"
+      />
+      <h1 id="hero-tagline" class="hero-band__tagline">Retirement security for working Canadians.</h1>
+      <p class="hero-band__subline">
+        We&rsquo;re building the kind of retirement certainty Canadians deserve &mdash; the kind that used to come with a pension.
+      </p>
+    </div>
+  </section>
+
+  <section class="mission-band" aria-labelledby="mission-heading">
+    <div class="mission-band__inner">
+      <span class="eyebrow mission-band__eyebrow">Our mission</span>
+      <h2 id="mission-heading" class="mission-band__lead">Retirement security is slipping for working Canadians.</h2>
+      <p>
+        Most don&rsquo;t have a pension. The ones who do are increasingly told to figure it out themselves &mdash; how long they&rsquo;ll live, how much to save, whether their savings will last. Employers see the cost and complexity and stop short of offering more. We think there&rsquo;s a better way.
+      </p>
+      <p>
+        Thames Valley Financial is building it for the Canadian employers who want to give their people real retirement income certainty, and for the advisors who serve them.
+      </p>
+
+      <blockquote class="pull-quote">
+        <p>The kind of certainty a pension used to give &mdash; for the way Canadians work today.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="people-mention" aria-label="The people behind Thames Valley">
+    <div class="container container--narrow">
+      <p>Built by Canadian actuaries, technologists, and retirement specialists.</p>
+      <p><a href="/team">Meet the team &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="closing-cta-band" aria-labelledby="cta-heading">
+    <div class="closing-cta-band__inner">
+      <p id="cta-heading" class="closing-cta-band__copy">
+        We&rsquo;ll have more to share soon. Tell us who you are and we&rsquo;ll be in touch when we do.
+      </p>
+      <a href="/contact" class="button button--primary">Stay in touch</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./site.css";
+
+@theme {
+  --color-tv-dark-blue: #002e55;
+  --color-tv-mid-green: #316056;
+  --color-tv-neutral-blue-green: #26444a;
+  --color-tv-olive: #6e734d;
+  --color-tv-light-blue: #4b677f;
+  --color-tv-ink: #0f1a24;
+  --color-tv-slate: #3a4a58;
+  --color-tv-mute: #6c7986;
+  --color-tv-rule: #d9dde1;
+  --color-tv-surface: #f5f3ee;
+  --color-tv-cream: #efe9de;
+
+  --font-serif: "Recia", Georgia, "Times New Roman", serif;
+  --font-sans: "Supreme", "Helvetica Neue", system-ui, sans-serif;
+}
