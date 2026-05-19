@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface PageMeta {
   title: string;
@@ -47,6 +48,7 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/Recia-Light.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/Supreme-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <SpeedInsights />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
